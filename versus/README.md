@@ -46,6 +46,20 @@ network join, start it with `HOST=0.0.0.0` (PowerShell: `$env:HOST="0.0.0.0"; np
 and open `http://<your-computer-ip>:3001` on the other device. Windows may ask to allow
 Node.js through the firewall.
 
+## Deploy (Render, free)
+
+`render.yaml` at the repository root is a Render Blueprint that builds `versus/Dockerfile`.
+In the Render dashboard choose **New → Blueprint**, connect this GitHub repository and apply it.
+Every push to `main` deploys again. The game is then at `https://blockfall-versus.onrender.com`
+(or the address Render shows).
+
+On the free plan:
+
+- The service sleeps after 15 minutes with no visitors; the next visit takes about a minute to wake it,
+  and any rooms or matches that were open are gone.
+- There is no persistent disk, so the database (accounts, gold, match history) starts empty after
+  every restart or deploy. A paid plan with a disk mounted at `/data` keeps it.
+
 ## Deploy (Fly.io)
 
 `Dockerfile` and `fly.toml` run the whole game (client and server) on one Fly machine,
