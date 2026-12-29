@@ -9,12 +9,17 @@ export const TOKEN_KEY = 'versus.token';
 export const RESUME_KEY = 'versus.resume';
 
 /**
- * Same origin: in development Vite proxies /socket.io to the game server.
- * A saved login token goes with every (re)connection in the handshake: no cookies are used.
+ * The game server's address. Empty means the same origin: in development Vite proxies /socket.io
+ * to the game server, and `npm start` serves the client itself. Set VITE_SERVER_URL at build time
+ * when the client is hosted somewhere else (for example on Vercel, with the server on Render).
  */
-export const socket = io({
+const SERVER_URL: string = import.meta.env.VITE_SERVER_URL ?? '';
+
+/** A saved login token goes with every (re)connection in the handshake: no cookies are used. */
+const options: Parameters<typeof io>[1] = {
   auth: (cb) => cb({ token: localStorage.getItem(TOKEN_KEY) ?? '', resume: sessionStorage.getItem(RESUME_KEY) ?? '' }),
-});
+};
+export const socket = SERVER_URL ? io(SERVER_URL, options) : io(options);
 
 export function send<E extends keyof ClientToServer>(event: E, ...args: Parameters<ClientToServer[E]>): void {
   socket.emit(event, ...args);

@@ -59,7 +59,9 @@ for (const signal of ['SIGINT', 'SIGTERM'] as const) {
   });
 }
 
-const io = new Server(http);
+// Sites allowed to connect when the client is hosted elsewhere (comma-separated, e.g. a Vercel address).
+const CLIENT_ORIGINS = (process.env.CLIENT_ORIGIN ?? '').split(',').map((o) => o.trim()).filter(Boolean);
+const io = new Server(http, CLIENT_ORIGINS.length > 0 ? { cors: { origin: CLIENT_ORIGINS } } : {});
 const matchmaker = new Matchmaker();
 const rooms = new RoomManager();
 

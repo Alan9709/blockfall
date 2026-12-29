@@ -60,6 +60,15 @@ On the free plan:
 - There is no persistent disk, so the database (accounts, gold, match history) starts empty after
   every restart or deploy. A paid plan with a disk mounted at `/data` keeps it.
 
+### Client on Vercel
+
+The client can also be hosted on Vercel, connecting to the server on Render. `versus/vercel.json`
+builds it and sends every page address to `index.html`.
+
+- Vercel project: **Root Directory** `versus`, environment variable
+  `VITE_SERVER_URL=https://<your-render-service>.onrender.com` (used at build time, so redeploy after changing it).
+- Render: `CLIENT_ORIGIN` lists the Vercel address(es) allowed to connect, comma-separated.
+
 ## Deploy (Fly.io)
 
 `Dockerfile` and `fly.toml` run the whole game (client and server) on one Fly machine,
