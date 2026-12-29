@@ -24,7 +24,7 @@ const HOST = process.env.HOST ?? '127.0.0.1';
 const DIST = resolve('dist');
 const MIME: Record<string, string> = {
   '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml',
-  '.png': 'image/png', '.ico': 'image/x-icon',
+  '.png': 'image/png', '.ico': 'image/x-icon', '.woff2': 'font/woff2',
 };
 
 // In production (`npm start` after `npm run build`) the server also serves the client.

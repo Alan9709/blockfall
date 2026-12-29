@@ -46,6 +46,24 @@ network join, start it with `HOST=0.0.0.0` (PowerShell: `$env:HOST="0.0.0.0"; np
 and open `http://<your-computer-ip>:3001` on the other device. Windows may ask to allow
 Node.js through the firewall.
 
+## Deploy (Fly.io)
+
+`Dockerfile` and `fly.toml` run the whole game (client and server) on one Fly machine,
+with the SQLite database on a volume mounted at `/data`. From this folder:
+
+```
+fly auth login
+fly apps create <your-app-name>      # then put that name in fly.toml's `app`
+fly volumes create versus_data --size 1 --region iad
+fly deploy
+fly scale count 1
+```
+
+- Keep it to **one machine**: rooms and matches are in memory and the database is a local
+  file, so a second machine would split the players and have its own database.
+- The volume's region must match `primary_region` in `fly.toml`.
+- Back up the database with `fly ssh sftp get /data/versus.db`.
+
 ## Pages
 
 | Page | Address |
